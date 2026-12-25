@@ -1,0 +1,12 @@
+{
+  "name": "my-tezcode-game",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/dev.js",
+    "server": "node server/server.js",
+    "test": "node --test tests/*.test.js",
+    "zip": "node tools/zip.js"
+  },
+  "dependencies": { "ws": "^8.18.0" }
+}

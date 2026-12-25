@@ -1,0 +1,45 @@
+RANGLI QATOR (UNO) - PORTABLE GAME MODULE
+==========================================
+
+This folder is 100% self-contained.
+To copy Rangli qator into another project:
+
+1. Copy the entire `rangli-qator/` folder into your project (e.g. `game/games/rangli-qator/`).
+   No external files or npm packages are needed.
+
+2. Import and mount it inside any container element:
+
+   import { rangliQator } from './games/rangli-qator/index.js';
+
+   const instance = rangliQator.mount(document.querySelector('#app'), {
+     lang: 'uz',          // 'uz' | 'ru' | 'en'
+     name: 'Player',
+     playersCount: 2,     // 2..4
+     onExit: () => showMenu(),
+     onMatchStart: () => {},
+     onMatchEnd: ({ won, score, result }) => {},
+     // Optional: pass your own online/local session factory:
+     // createSession: ({ name, playersCount, onView, onEnd }) => session
+   });
+
+   // When leaving the game or switching to another game:
+   instance.destroy();
+
+3. (Optional) Online server rules & bot exports:
+
+   import * as cardGame from './games/rangli-qator/core/game.js';
+   import { botAction } from './games/rangli-qator/core/bot.js';
+
+CSS Isolation:
+- `game.css` is loaded automatically via `import.meta.url`.
+- Every rule is scoped under `.rq-scene` so it will NOT clash with your menu or other games.
+
+Files inside this folder:
+- index.js       -> Entry point (`rangliQator.mount(...)`)
+- game.css       -> Scoped tabletop, robot, hands & card animations CSS
+- i18n.js        -> Uzbek / Russian / English texts
+- visuals.js     -> Robot upper body, hands, elbow IK math, Web Audio SFX
+- core/game.js   -> Pure game rules (0° / -20° / +40° rotation cycle, draw/play logic)
+- core/bot.js    -> Robot AI
+- core/random.js -> Deterministic seeded PRNG
+- core/match.js  -> Built-in local match runner

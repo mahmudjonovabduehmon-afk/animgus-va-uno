@@ -1,0 +1,132 @@
+/* Shared 4-game hub layout & menu styles. Individual games load their own scoped CSS. */
+* { box-sizing: border-box; }
+:root {
+  --ink: #1b1633;
+  --cream: #fff8dc;
+  --gold: #f1c15a;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #141a24;
+  color: var(--ink);
+  font: 600 15px/1.25 system-ui, -apple-system, sans-serif;
+}
+
+button, input { min-height: 40px; font: inherit; }
+button { border: 0; border-radius: 12px; cursor: pointer; }
+button:disabled { opacity: 0.42; cursor: default; }
+button:focus-visible, input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 24%, #2b374b 0%, #1a2230 58%, #0f141e 100%);
+  text-align: center;
+}
+
+.menu-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  gap: 14px;
+  background:
+    radial-gradient(circle at 50% 34%, rgba(241, 193, 90, 0.22) 0 18%, transparent 52%),
+    radial-gradient(circle at 50% 60%, #1b6546 0%, #103c2b 48%, #0e1722 100%);
+}
+
+.game-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: 820px;
+  width: 100%;
+  padding: 20px;
+  border-radius: 22px;
+  background: rgba(15, 22, 34, 0.56);
+  border: 1px solid rgba(255, 248, 220, 0.16);
+  backdrop-filter: blur(8px);
+}
+.game-picker h2 { color: var(--cream); font-size: clamp(20px, 3vw, 26px); margin: 0; }
+
+.game-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.game-choice {
+  width: 100%;
+  min-height: 152px;
+  padding: 16px 12px;
+  border: 3px solid rgba(255, 248, 220, 0.8);
+  border-radius: 18px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.game-choice .slot-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.18);
+}
+.game-choice strong { font-size: 16px; font-weight: 800; line-height: 1.2; }
+.game-choice small { font-size: 12px; font-weight: 600; opacity: 0.9; line-height: 1.25; }
+.game-choice:not(:disabled):hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55); }
+
+.rangli-qator-choice { background: linear-gradient(135deg, #5d40ad 0%, #dc435d 56%, #eab732 100%); }
+.robo-sus-choice { background: linear-gradient(135deg, #102a4e 0%, #1c7c9e 58%, #e84855 100%); }
+
+.game-choice.slot-empty {
+  background: rgba(255, 248, 220, 0.06);
+  border: 2px dashed rgba(255, 248, 220, 0.32);
+  color: rgba(255, 248, 220, 0.65);
+  box-shadow: none;
+  opacity: 0.88;
+}
+.game-choice.slot-empty .slot-icon { background: rgba(255, 248, 220, 0.1); color: rgba(255, 248, 220, 0.55); }
+
+.room-controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.room-code { width: 110px; text-align: center; text-transform: uppercase; border-radius: 10px; border: 2px solid #fff8dc88; padding: 0 8px; }
+.appearance { max-width: 440px; padding: 8px 16px; border-radius: 14px; background: rgba(0, 0, 0, 0.34); color: var(--cream); font-size: 13px; }
+.appearance h3, .appearance p { margin: 4px 0; }
+.stats { color: var(--gold); font-size: 16px; letter-spacing: 1px; margin: 4px 0; }
+.primary { background: linear-gradient(180deg, #f8cf68, #e4a932); color: #241908; font-weight: 800; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35); }
+.lobby-screen {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--cream);
+}
+
+@media (max-width: 720px) {
+  .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .game-choice { min-height: 128px; }
+}

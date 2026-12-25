@@ -1,0 +1,40 @@
+ROBO SUS (AMONG US-STYLE ROBOT GAME) - PORTABLE MODULE
+======================================================
+
+This folder is 100% self-contained.
+To copy Robo Sus into another project:
+
+1. Copy the entire `robo-sus/` folder into your project (e.g. `game/games/robo-sus/`).
+   No external files or npm packages are needed.
+
+2. Import and mount it inside any container element:
+
+   import { roboSus } from './games/robo-sus/index.js';
+
+   const instance = roboSus.mount(document.querySelector('#app'), {
+     lang: 'uz',          // 'uz' | 'ru' | 'en'
+     name: 'Player',
+     onExit: () => showMenu(),
+     onMatchStart: () => {},
+     onMatchEnd: ({ won, score }) => {},
+   });
+
+   // When leaving the game:
+   instance.destroy();
+
+Features included:
+- 14 connected spaceship rooms (Cafeteria, Weapons, O2, Navigation, Shields,
+  Communications, Storage, Admin, Electrical, Lower/Upper Engine, Reactor,
+  Security, MedBay) with walls, corridors, emergency button & minimap.
+- 10 animated Robots (no Among Us beans!) with 12 colors, 7 unlockable skins,
+  and 5 animated Robo-Dog pets ("robot it") that follow you on the map.
+- 9 interactive mini-game tasks (Wires, Swipe Card, Download, Shields,
+  Asteroids, Fuel, Reactor Simon-says, MedBay Scan, O2 Filter).
+- Full Impostor ("Morder") mechanics: Kill with cooldown, Vent network travel,
+  Sabotage (Lights / Reactor / O2), body reporting & Emergency Meetings.
+- Smart AI Crewmate & Impostor bots with waypoint pathfinding & logical voting.
+- Coin economy ("pul") saved to localStorage + Shop + Demo Donate bundles / VIP.
+
+CSS Isolation:
+- `game.css` loads automatically via `import.meta.url`.
+- Every rule is scoped under `.rs-scene`.

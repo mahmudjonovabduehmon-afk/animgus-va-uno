@@ -1,0 +1,6 @@
+Rangli qator / Color Chain
+
+Original visual assets: all interface artwork is created with CSS shapes and text symbols.
+No external images, fonts, sounds, or scripts are used.
+Fonts: system UI fonts only.
+Licenses: project-owned code and CSS artwork created for this game.
